@@ -173,7 +173,15 @@
     <div id="dashboardGrid" class="machine-grid"></div>
 
     <div class="card" style="margin-top:24px">
-      <div class="card-title"><i class="fas fa-table-list"></i> Detail Riwayat Audit Terbaru (per Mesin & Step)</div>
+      <div class="card-title" style="justify-content:space-between">
+        <div><i class="fas fa-table-list"></i> Detail Riwayat Audit Terbaru (per Mesin, Step & Kategori)</div>
+        <select id="dashCategoryFilter" class="form-control" style="width:auto;padding:6px 12px;font-size:12px;font-weight:600">
+          <option value="all">Semua Kategori</option>
+          <option value="Mandiri">Mandiri</option>
+          <option value="Production Manager">Production Manager</option>
+          <option value="Komite">Komite</option>
+        </select>
+      </div>
       <div class="table-wrapper">
         <table>
           <thead>
@@ -387,7 +395,7 @@
 /* ============================================================
    STORAGE LAYER
 ============================================================ */
-const STORAGE_KEY = 'tpm_audit_data_v6';
+const STORAGE_KEY = 'tpm_audit_data_v7';
 
 const Storage = (() => {
   let memory = {};
@@ -641,12 +649,25 @@ function renderDashboardTable() {
     tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#7b8fa3;padding:24px">Belum ada riwayat audit.</td></tr>';
     return;
   }
+
+  const filterCat = document.getElementById('dashCategoryFilter')?.value || 'all';
+
+  // LOGIKA BARU: Ambil data terbaru per (Mesin + Step + Kategori)
   const map = {};
   appData.auditTrails.forEach(t => {
-    const key = t.machine + '||' + t.stepId;
+    const cat = t.category || 'N/A';
+    if (filterCat !== 'all' && cat !== filterCat) return; // Filter dropdown
+    
+    const key = t.machine + '||' + t.stepId + '||' + cat;
     if (!map[key] || new Date(t.timestamp) > new Date(map[key].timestamp)) map[key] = t;
   });
+  
   const latest = Object.values(map).sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+  if (!latest.length) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#7b8fa3;padding:24px">Tidak ada data untuk kategori ini.</td></tr>';
+    return;
+  }
 
   tbody.innerHTML = latest.map(t => {
     const realIdx = appData.auditTrails.indexOf(t);
@@ -696,7 +717,7 @@ function renderDashboardTable() {
       const photos = [];
       audit.answers.forEach(a => { if (a.photos) a.photos.forEach(src => photos.push(src)); });
       const startIdx = parseInt(this.dataset.idx, 10) || 0;
-      const caption = `${audit.machine} • ${audit.stepName}`;
+      const caption = `${audit.machine} • ${audit.stepName} • ${audit.category}`;
       PhotoModal.open(photos, startIdx, caption);
     });
   });
@@ -711,7 +732,7 @@ function renderDashboardTable() {
       if (!audit) return;
       const photos = [];
       audit.answers.forEach(a => { if (a.photos) a.photos.forEach(src => photos.push(src)); });
-      PhotoModal.open(photos, 0, `${audit.machine} • ${audit.stepName}`);
+      PhotoModal.open(photos, 0, `${audit.machine} • ${audit.stepName} • ${audit.category}`);
     });
   });
 
@@ -1206,8 +1227,10 @@ function setupNav() {
 ============================================================ */
 function setupForms() {
   document.getElementById('submitAuditBtn').addEventListener('click', handleSubmitAudit);
-
   document.getElementById('auditCategorySelect').addEventListener('change', toggleAuditorField);
+  
+  // Filter Dashboard
+  document.getElementById('dashCategoryFilter').addEventListener('change', renderDashboardTable);
 
   document.getElementById('machineSelect').addEventListener('change', function() {
     renderAmStepSelectForMachine(this.value);

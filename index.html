@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digitalisasi Audit TPM - Rubrik Penilaian</title>
+<title>Digitalisasi Audit TPM - Rubrik & Bukti Foto</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
@@ -57,7 +57,6 @@
   .btn-sm{padding:7px 13px;font-size:12px}
   .btn:disabled{opacity:.65;cursor:not-allowed}
 
-  /* Rubrik Penilaian (Pilihan Ganda) */
   .question-item{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-bottom:1px solid #eef3f8}
   .question-item:last-child{border-bottom:none}
   .question-text{font-size:14px;font-weight:600;line-height:1.4;color:#1e3a5f}
@@ -76,7 +75,6 @@
   .rubric-score::before{content:'Nilai: ';font-size:11px;font-weight:600;color:#5b6f82;text-transform:uppercase}
   .rubric-text{font-size:12px;color:#2d3f52;line-height:1.4}
 
-  /* Foto */
   .photo-section{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .photo-thumb{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid #dbe3ec;background:#f8fafc;flex-shrink:0}
   .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
@@ -90,7 +88,6 @@
   .photo-add i{font-size:16px}
   .photo-hint{font-size:11px;color:#94a3b8;margin-top:2px}
 
-  /* Management Custom Options UI */
   .option-builder{border:1px solid #dbe3ec;border-radius:12px;padding:12px;background:#f8fbfe;margin-bottom:12px}
   .option-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
   .option-row input[type="text"]{flex:1;padding:9px 12px;border-radius:8px;border:1px solid #dbe3ec;font-size:12px;outline:none}
@@ -101,7 +98,7 @@
   .table-wrapper{overflow-x:auto;border-radius:14px;border:1px solid #e9eef3}
   table{width:100%;border-collapse:collapse;font-size:13px}
   th{text-align:left;padding:13px 15px;background:#f8fbfe;font-weight:600;color:#1e3a5f;border-bottom:1px solid #e2e8f0;white-space:nowrap}
-  td{padding:13px 15px;border-bottom:1px solid #eef3f8;color:#2d3f52}
+  td{padding:13px 15px;border-bottom:1px solid #eef3f8;color:#2d3f52;vertical-align:middle}
   tr:last-child td{border-bottom:none}
   .tag{background:#e8f0f8;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;color:#1f4b70;display:inline-block}
   .spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-radius:50%;border-top-color:#fff;animation:spin .7s linear infinite}
@@ -123,10 +120,26 @@
   .storage-warn{background:#fff7e6;border:1px solid #f0c36d;color:#8a6100;padding:10px 14px;border-radius:12px;font-size:12px;margin-bottom:16px;display:none;align-items:center;gap:8px}
   .storage-warn.show{display:flex}
   .lock-badge{display:inline-flex;align-items:center;gap:6px;background:#fff1f0;color:#c0392b;border:1px solid #f5c2bd;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:12px}
-  .modal{position:fixed;inset:0;background:rgba(11,43,74,.75);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+
+  /* ====== MODAL FOTO dengan navigasi ====== */
+  .modal{position:fixed;inset:0;background:rgba(11,43,74,.88);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;flex-direction:column;gap:14px}
   .modal.show{display:flex}
-  .modal img{max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  .modal .close{position:absolute;top:20px;right:26px;color:#fff;font-size:26px;cursor:pointer;background:rgba(0,0,0,.3);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .modal-img-wrap{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:82vh}
+  .modal img{max-width:92vw;max-height:82vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+  .modal .close{position:absolute;top:16px;right:22px;color:#fff;font-size:26px;cursor:pointer;background:rgba(0,0,0,.35);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1002}
+  .modal .nav-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:none;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:.15s;backdrop-filter:blur(4px);z-index:1002}
+  .modal .nav-btn:hover{background:rgba(255,255,255,.35)}
+  .modal .prev{left:12px}
+  .modal .next{right:12px}
+  .modal-counter{color:#e2e8f0;font-size:13px;font-weight:600;background:rgba(0,0,0,.4);padding:6px 14px;border-radius:20px}
+  .modal-caption{color:#e2e8f0;font-size:12px;text-align:center;max-width:80vw}
+
+  /* Thumbnail di tabel dashboard */
+  .tbl-thumbs{display:flex;gap:4px;flex-wrap:wrap}
+  .tbl-thumbs img{width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid #dbe3ec;cursor:zoom-in;transition:.1s}
+  .tbl-thumbs img:hover{transform:scale(1.08);border-color:#2b6f9e}
+  .tbl-thumbs .more{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:#eef3f8;border-radius:6px;font-size:11px;font-weight:700;color:#1f4b70;cursor:pointer}
+  
   @media(max-width:900px){.sidebar{width:76px;padding:18px 8px}.logo-text,.nav-item span{display:none}.nav-item{justify-content:center}.main-content{padding:18px}.grid-2{grid-template-columns:1fr}.rubric-options{grid-template-columns:1fr}}
 </style>
 </head>
@@ -156,7 +169,33 @@
       <h1><i class="fas fa-chart-pie"></i> Pencapaian Audit AM Step</h1>
       <div class="badge"><i class="fas fa-database" style="margin-right:6px"></i><span id="storageModeLabel">localStorage</span></div>
     </div>
+    
+    <!-- Grid Progress -->
     <div id="dashboardGrid" class="machine-grid"></div>
+
+    <!-- Tabel Detail Audit List -->
+    <div class="card" style="margin-top:24px">
+      <div class="card-title"><i class="fas fa-table-list"></i> Detail Riwayat Audit Terbaru (per Mesin & Step)</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Mesin</th>
+              <th>Step</th>
+              <th>Auditor</th>
+              <th>Operator</th>
+              <th>Skor</th>
+              <th>Foto Bukti</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dashTableBody">
+            <!-- diisi via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- INPUT -->
@@ -266,9 +305,8 @@
         <div class="form-group">
           <label>Pilihan Jawaban & Bobot Nilai</label>
           <div class="option-builder" id="optionBuilder">
-            <!-- Default 1 opsi -->
             <div class="option-row">
-              <input type="text" placeholder="Teks kondisi (cth: Nilai 2 - Tidak ada OPL)" class="opt-text">
+              <input type="text" placeholder="Teks kondisi (cth: Tidak ada OPL)" class="opt-text">
               <input type="number" placeholder="Nilai" class="opt-score">
               <button type="button" class="rm-opt" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
             </div>
@@ -308,9 +346,16 @@
 
 <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMessage">Berhasil</span></div>
 
+<!-- Modal foto zoom dengan navigasi -->
 <div class="modal" id="photoModal">
   <div class="close" id="photoModalClose">&times;</div>
-  <img id="photoModalImg" src="" alt="Bukti">
+  <div class="modal-img-wrap">
+    <button type="button" class="nav-btn prev" id="photoPrev"><i class="fas fa-chevron-left"></i></button>
+    <img id="photoModalImg" src="" alt="Bukti">
+    <button type="button" class="nav-btn next" id="photoNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="modal-counter" id="photoCounter" style="display:none">1 / 1</div>
+  <div class="modal-caption" id="photoCaption"></div>
 </div>
 
 <script>
@@ -345,7 +390,6 @@ const Storage = (() => {
   };
 })();
 
-// Format pertanyaan sekarang: { id, text, options: [{ text, score }] }
 function seedData() {
   return {
     auditors: ['Andi Wijaya', 'Siti Rahmawati'],
@@ -369,7 +413,7 @@ function seedData() {
       '2': [
         { 
           id: 'q2_1', 
-          text: '3.1 Semua item pelumasan sudah diidentifikasi, prosedur dan standarnya jelas (OPL sudah ada dan jelas). Jumlah titik lumas: ... titik', 
+          text: '3.1 Semua item pelumasan sudah diidentifikasi, prosedur dan standarnya jelas (OPL sudah ada dan jelas).', 
           options: [
             { text: 'Lebih 50% item tidak teridentifikasi, hampir semua tidak ada OPLnya', score: 2 },
             { text: 'Beberapa item tidak teridentifikasi, yang ada OPL nya yang jelas kurang dari 50%', score: 4 },
@@ -440,6 +484,66 @@ function latestAvg(machine, stepId) {
 }
 
 /* ============================================================
+   MODAL FOTO (Multi-foto dengan navigasi)
+============================================================ */
+const PhotoModal = {
+  photos: [],
+  idx: 0,
+  open(photos, startIdx = 0, caption = '') {
+    if (!photos.length) return;
+    this.photos = photos;
+    this.idx = Math.max(0, Math.min(startIdx, photos.length - 1));
+    this.caption = caption;
+    this.render();
+    document.getElementById('photoModal').classList.add('show');
+  },
+  render() {
+    const src = this.photos[this.idx];
+    document.getElementById('photoModalImg').src = src;
+    const counter = document.getElementById('photoCounter');
+    const prev = document.getElementById('photoPrev');
+    const next = document.getElementById('photoNext');
+
+    if (this.photos.length > 1) {
+      counter.style.display = 'block';
+      counter.textContent = `${this.idx + 1} / ${this.photos.length}`;
+      prev.style.display = 'flex';
+      next.style.display = 'flex';
+    } else {
+      counter.style.display = 'none';
+      prev.style.display = 'none';
+      next.style.display = 'none';
+    }
+    document.getElementById('photoCaption').textContent = this.caption || '';
+  },
+  next() {
+    this.idx = (this.idx + 1) % this.photos.length;
+    this.render();
+  },
+  prev() {
+    this.idx = (this.idx - 1 + this.photos.length) % this.photos.length;
+    this.render();
+  },
+  close() {
+    document.getElementById('photoModal').classList.remove('show');
+    document.getElementById('photoModalImg').src = '';
+  }
+};
+
+document.getElementById('photoModalClose').addEventListener('click', () => PhotoModal.close());
+document.getElementById('photoPrev').addEventListener('click', () => PhotoModal.prev());
+document.getElementById('photoNext').addEventListener('click', () => PhotoModal.next());
+document.getElementById('photoModal').addEventListener('click', (e) => {
+  if (e.target.id === 'photoModal') PhotoModal.close();
+});
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('photoModal').classList.contains('show')) return;
+  if (e.key === 'Escape') PhotoModal.close();
+  if (e.key === 'ArrowRight') PhotoModal.next();
+  if (e.key === 'ArrowLeft') PhotoModal.prev();
+});
+
+/* ============================================================
    RENDER DASHBOARD
 ============================================================ */
 function renderDashboard() {
@@ -448,33 +552,178 @@ function renderDashboard() {
   grid.innerHTML = '';
   if (!appData.machines.length) {
     grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:#7b8fa3">Belum ada mesin. Tambahkan di menu Management.</div>';
+  } else {
+    appData.machines.forEach(machine => {
+      const doneSteps = appData.amSteps.filter(s => isStepDone(machine, s.id));
+      const pct = appData.amSteps.length ? (doneSteps.length / appData.amSteps.length) * 100 : 0;
+      const card = document.createElement('div');
+      card.className = 'machine-card';
+      card.innerHTML = `
+        <div class="machine-header">
+          <div class="machine-name"><i class="fas fa-microchip"></i>${esc(machine)}</div>
+          <span class="tag">${doneSteps.length}/${appData.amSteps.length} step</span>
+        </div>
+        <div class="progress-label"><span>Progress</span><span>${Math.round(pct)}%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="step-dots">
+          ${appData.amSteps.map((s, idx) => {
+            const done = isStepDone(machine, s.id);
+            const unlocked = isStepUnlocked(machine, idx);
+            let cls = 'step-dot', title = '';
+            if (done) { cls += ' done'; title = `${s.name} — rata² ${latestAvg(machine, s.id)}`; }
+            else if (!unlocked) { cls += ' locked'; title = `${s.name} — terkunci`; }
+            else { title = `${s.name} — belum diaudit`; }
+            return `<div class="${cls}" title="${esc(title)}">${esc(s.id)}</div>`;
+          }).join('')}
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  // --- Tabel detail di bawah ---
+  renderDashboardTable();
+}
+
+function renderDashboardTable() {
+  const tbody = document.getElementById('dashTableBody');
+  if (!tbody) return;
+
+  if (!appData.auditTrails.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#7b8fa3;padding:24px">Belum ada riwayat audit. Silakan input penilaian terlebih dahulu.</td></tr>';
     return;
   }
-  appData.machines.forEach(machine => {
-    const doneSteps = appData.amSteps.filter(s => isStepDone(machine, s.id));
-    const pct = appData.amSteps.length ? (doneSteps.length / appData.amSteps.length) * 100 : 0;
-    const card = document.createElement('div');
-    card.className = 'machine-card';
-    card.innerHTML = `
-      <div class="machine-header">
-        <div class="machine-name"><i class="fas fa-microchip"></i>${esc(machine)}</div>
-        <span class="tag">${doneSteps.length}/${appData.amSteps.length} step</span>
-      </div>
-      <div class="progress-label"><span>Progress</span><span>${Math.round(pct)}%</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <div class="step-dots">
-        ${appData.amSteps.map((s, idx) => {
-          const done = isStepDone(machine, s.id);
-          const unlocked = isStepUnlocked(machine, idx);
-          let cls = 'step-dot', title = '';
-          if (done) { cls += ' done'; title = `${s.name} — rata² ${latestAvg(machine, s.id)}`; }
-          else if (!unlocked) { cls += ' locked'; title = `${s.name} — terkunci`; }
-          else { title = `${s.name} — belum diaudit`; }
-          return `<div class="${cls}" title="${esc(title)}">${esc(s.id)}</div>`;
-        }).join('')}
-      </div>`;
-    grid.appendChild(card);
+
+  // Ambil audit terbaru per kombinasi mesin+step
+  const map = {};
+  appData.auditTrails.forEach(t => {
+    const key = t.machine + '||' + t.stepId;
+    if (!map[key] || new Date(t.timestamp) > new Date(map[key].timestamp)) map[key] = t;
   });
+  const latest = Object.values(map).sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+  tbody.innerHTML = latest.map(t => {
+    const realIdx = appData.auditTrails.indexOf(t);
+    const dt = new Date(t.timestamp).toLocaleString('id-ID', { dateStyle:'medium', timeStyle:'short' });
+    
+    // Kumpulkan semua foto pada audit ini
+    const allPhotos = [];
+    t.answers.forEach(a => {
+      if (a.photos) a.photos.forEach((src, i) => {
+        allPhotos.push({ src, q: a.question, n: i + 1 });
+      });
+    });
+
+    let thumbsHtml = '<span class="empty" style="font-size:11px">-</span>';
+    if (allPhotos.length) {
+      const maxShow = 3;
+      const shown = allPhotos.slice(0, maxShow);
+      const moreCount = allPhotos.length - maxShow;
+      
+      thumbsHtml = `<div class="tbl-thumbs">` + shown.map((p, i) => 
+        `<img src="${p.src}" alt="foto" data-idx="${i}">`
+      ).join('');
+      if (moreCount > 0) {
+        thumbsHtml += `<div class="more" data-more="1">+${moreCount}</div>`;
+      }
+      thumbsHtml += `</div>`;
+    }
+
+    return `<tr>
+      <td>${esc(dt)}</td>
+      <td><strong>${esc(t.machine)}</strong></td>
+      <td>${esc(t.stepName)}</td>
+      <td>${esc(t.auditor)}</td>
+      <td>${esc(t.operator)}</td>
+      <td><span class="tag" style="background:#e1f0e8;color:#1f6e4a">${t.avgScore}</span></td>
+      <td>${thumbsHtml}</td>
+      <td><button type="button" class="btn btn-sm btn-outline" data-detail="${realIdx}"><i class="fas fa-eye"></i> Detail</button></td>
+    </tr>`;
+  }).join('');
+
+  // Pasang event listener ke thumbnail foto (zoom)
+  tbody.querySelectorAll('.tbl-thumbs img').forEach(img => {
+    img.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const tr = this.closest('tr');
+      const detailBtn = tr.querySelector('[data-detail]');
+      const idx = parseInt(detailBtn.dataset.detail, 10);
+      const audit = appData.auditTrails[idx];
+      if (!audit) return;
+      
+      const photos = [];
+      audit.answers.forEach(a => {
+        if (a.photos) a.photos.forEach(src => photos.push(src));
+      });
+      const startIdx = parseInt(this.dataset.idx, 10) || 0;
+      const caption = `Mesin: ${audit.machine} • ${audit.stepName} • ${audit.auditor}`;
+      PhotoModal.open(photos, startIdx, caption);
+    });
+  });
+
+  // tombol "+N" untuk buka semua foto
+  tbody.querySelectorAll('.tbl-thumbs .more').forEach(moreBtn => {
+    moreBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const tr = this.closest('tr');
+      const detailBtn = tr.querySelector('[data-detail]');
+      const idx = parseInt(detailBtn.dataset.detail, 10);
+      const audit = appData.auditTrails[idx];
+      if (!audit) return;
+      const photos = [];
+      audit.answers.forEach(a => { if (a.photos) a.photos.forEach(src => photos.push(src)); });
+      PhotoModal.open(photos, 0, `Mesin: ${audit.machine} • ${audit.stepName}`);
+    });
+  });
+
+  // Detail button
+  tbody.querySelectorAll('[data-detail]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const t = appData.auditTrails[parseInt(this.dataset.detail, 10)];
+      if (!t) return;
+      showAuditDetail(t);
+    });
+  });
+}
+
+function showAuditDetail(t) {
+  let html = `<div style="font-family:inherit">
+    <h3 style="margin-bottom:8px;color:#0b2b4a">Detail Audit</h3>
+    <div style="font-size:13px;line-height:1.7;margin-bottom:12px">
+      <div><b>Mesin:</b> ${esc(t.machine)}</div>
+      <div><b>Step:</b> ${esc(t.stepName)}</div>
+      <div><b>Auditor:</b> ${esc(t.auditor)}</div>
+      <div><b>Operator:</b> ${esc(t.operator)}</div>
+      <div><b>Tanggal:</b> ${esc(t.date)}</div>
+      <div><b>Rata-rata:</b> ${t.avgScore}</div>
+    </div>
+    <div style="font-size:13px">`;
+  
+  t.answers.forEach(a => {
+    html += `<div style="margin-bottom:10px;padding:10px;border:1px solid #e9eef3;border-radius:8px;background:#fafcff">
+      <div style="font-weight:600;margin-bottom:4px">${esc(a.question)}</div>
+      <div style="color:#5b6f82;font-size:12px;margin-bottom:4px">Jawaban: ${esc(a.selectedOption || '')}</div>
+      <div style="color:#2b6f9e;font-weight:700;margin-bottom:6px">Skor: ${a.score}</div>`;
+    if (a.photos && a.photos.length) {
+      html += `<div style="display:flex;gap:6px;flex-wrap:wrap">`;
+      a.photos.forEach((src, i) => {
+        html += `<img src="${src}" style="width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #dbe3ec;cursor:pointer" 
+          onclick="window.opener && window.opener.__viewPhoto ? window.opener.__viewPhoto(${JSON.stringify(a.photos)}, ${i}) : window.open('${src}','_blank')">`;
+      });
+      html += `</div>`;
+    } else {
+      html += `<div style="font-size:11px;color:#94a3b8">(tanpa foto)</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+
+  const w = window.open('', '_blank', 'width=600,height=750');
+  if (w) {
+    w.document.write(`<html><head><title>Detail Audit</title><style>body{font-family:Inter,system-ui,sans-serif;padding:20px;background:#f4f7fc;color:#1e293b}</style></head><body>${html}</body></html>`);
+    w.document.close();
+  } else {
+    alert('Pop-up diblokir browser.');
+  }
 }
 
 /* ============================================================
@@ -494,17 +743,14 @@ function renderMachineSelect() {
     appData.machines.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
   if (prev && appData.machines.includes(prev)) sel.value = prev;
 }
-
 function renderAmStepSelectForMachine(machine) {
   const sel = document.getElementById('amStepSelect');
   if (!sel) return;
   const prev = sel.value;
-
   if (!machine) {
     sel.innerHTML = '<option value="">-- Pilih Mesin dulu --</option>';
     return;
   }
-
   sel.innerHTML = '<option value="">-- Pilih Step --</option>' + appData.amSteps.map((s, idx) => {
     const unlocked = isStepUnlocked(machine, idx);
     const done = isStepDone(machine, s.id);
@@ -513,13 +759,11 @@ function renderAmStepSelectForMachine(machine) {
     else if (done) label += ' ✓';
     return `<option value="${esc(s.id)}" ${unlocked ? '' : 'disabled'}>${esc(label)}</option>`;
   }).join('');
-
   if (prev) {
     const idx = appData.amSteps.findIndex(s => s.id === prev);
     if (idx >= 0 && isStepUnlocked(machine, idx)) sel.value = prev;
   }
 }
-
 function renderQuestionStepSelect() {
   const sel = document.getElementById('questionStepSelect');
   if (!sel) return;
@@ -599,16 +843,21 @@ function renderTrailTable() {
       <td><button type="button" class="btn btn-sm btn-outline" data-detail="${realIdx}"><i class="fas fa-eye"></i></button></td>
     </tr>`;
   }).join('');
+  tbody.querySelectorAll('[data-detail]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const t = appData.auditTrails[parseInt(this.dataset.detail, 10)];
+      if (t) showAuditDetail(t);
+    });
+  });
 }
 
 /* ============================================================
-   PERTANYAAN DINAMIS + RUBRIK
+   PERTANYAAN DINAMIS + RUBRIK + FOTO
 ============================================================ */
 function renderQuestionsForStep(stepId) {
   const container = document.getElementById('questionContainer');
   const lockNotice = document.getElementById('lockNotice');
   if (!container) return;
-
   const machine = document.getElementById('machineSelect').value;
   lockNotice.style.display = 'none';
 
@@ -616,20 +865,17 @@ function renderQuestionsForStep(stepId) {
     container.innerHTML = '<p class="empty">Pilih Mesin & AM Step terlebih dahulu.</p>';
     return;
   }
-
   const stepIdx = appData.amSteps.findIndex(s => s.id === stepId);
   if (stepIdx < 0) { container.innerHTML = '<p class="empty">Step tidak valid.</p>'; return; }
-
   if (machine && !isStepUnlocked(machine, stepIdx)) {
     lockNotice.style.display = 'inline-flex';
     document.getElementById('lockNoticeText').textContent = firstLockedReason(machine, stepIdx);
     container.innerHTML = '<p class="empty">Step terkunci untuk mesin ini.</p>';
     return;
   }
-
   const qs = appData.questions[stepId] || [];
   if (!qs.length) {
-    container.innerHTML = '<p class="empty">Belum ada pertanyaan untuk step ini. Tambahkan di menu Management.</p>';
+    container.innerHTML = '<p class="empty">Belum ada pertanyaan untuk step ini.</p>';
     return;
   }
 
@@ -639,7 +885,6 @@ function renderQuestionsForStep(stepId) {
         <div class="rubric-score">${opt.score}</div>
         <div class="rubric-text">${esc(opt.text)}</div>
       </div>`).join('');
-
     return `
       <div class="question-item" data-qidx="${idx}">
         <div class="question-text">${idx+1}. ${esc(q.text)}</div>
@@ -656,7 +901,6 @@ function renderQuestionsForStep(stepId) {
       </div>`;
   }).join('');
 
-  // Klik rubrik pilihan ganda
   container.querySelectorAll('.rubric-option').forEach(opt => {
     opt.addEventListener('click', function() {
       const qidx = this.dataset.qidx;
@@ -665,7 +909,6 @@ function renderQuestionsForStep(stepId) {
     });
   });
 
-  // Foto tambah
   container.querySelectorAll('.photo-add').forEach(addBtn => {
     addBtn.addEventListener('click', () => {
       const qidx = addBtn.dataset.qidx;
@@ -673,19 +916,16 @@ function renderQuestionsForStep(stepId) {
     });
   });
 
-  // File input
   container.querySelectorAll('.photo-input').forEach(input => {
     input.addEventListener('change', async (e) => {
       const qidx = e.target.dataset.qidx;
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-
       const section = container.querySelector(`.photo-section[data-photo-section="${qidx}"]`);
       const addBtn = section.querySelector('.photo-add');
       const existing = section.querySelectorAll('.photo-thumb').length;
       const maxNew = Math.max(0, 3 - existing);
       const toProcess = files.slice(0, maxNew);
-
       for (const file of toProcess) {
         try {
           const dataUrl = await compressImage(file, 800, 0.7);
@@ -694,7 +934,7 @@ function renderQuestionsForStep(stepId) {
           thumb.innerHTML = `<img src="${dataUrl}" alt="bukti"><button type="button" class="rm">&times;</button>`;
           thumb.querySelector('img').addEventListener('click', (ev) => {
             ev.stopPropagation();
-            openPhotoModal(dataUrl);
+            PhotoModal.open([dataUrl], 0, 'Preview');
           });
           thumb.querySelector('.rm').addEventListener('click', (ev) => {
             ev.stopPropagation();
@@ -732,17 +972,6 @@ function compressImage(file, maxSize, quality) {
   });
 }
 
-function openPhotoModal(src) {
-  document.getElementById('photoModalImg').src = src;
-  document.getElementById('photoModal').classList.add('show');
-}
-document.getElementById('photoModalClose').addEventListener('click', () => {
-  document.getElementById('photoModal').classList.remove('show');
-});
-document.getElementById('photoModal').addEventListener('click', (e) => {
-  if (e.target.id === 'photoModal') e.currentTarget.classList.remove('show');
-});
-
 /* ============================================================
    SUBMIT AUDIT
 ============================================================ */
@@ -752,48 +981,34 @@ async function handleSubmitAudit() {
   const operator = document.getElementById('operatorInitial').value.trim();
   const machine = document.getElementById('machineSelect').value;
   const stepId = document.getElementById('amStepSelect').value;
-
   if (!date || !auditor || !operator || !machine || !stepId) {
     alert('Harap lengkapi semua field terlebih dahulu.');
     return;
   }
-
   const stepIdx = appData.amSteps.findIndex(s => s.id === stepId);
   if (stepIdx < 0 || !isStepUnlocked(machine, stepIdx)) {
     alert('Step ini masih terkunci untuk mesin tersebut. Selesaikan step sebelumnya dulu.');
     return;
   }
-
   const items = document.querySelectorAll('#questionContainer .question-item');
-  if (!items.length) {
-    alert('Tidak ada pertanyaan untuk step ini.');
-    return;
-  }
+  if (!items.length) { alert('Tidak ada pertanyaan untuk step ini.'); return; }
 
   const answers = [];
   let total = 0;
   let allAnswered = true;
 
   for (const item of items) {
-    const qidx = item.dataset.qidx;
     const questionText = item.querySelector('.question-text').textContent.replace(/^\d+\.\s*/, '');
-    
     const selectedOpt = item.querySelector('.rubric-option.selected');
     if (!selectedOpt) { allAnswered = false; break; }
-    
     const score = parseInt(selectedOpt.dataset.score, 10);
     const optText = selectedOpt.querySelector('.rubric-text').textContent;
-    
     const photos = Array.from(item.querySelectorAll('.photo-thumb img')).map(img => img.src);
-
     answers.push({ question: questionText, selectedOption: optText, score, photos });
     total += score;
   }
 
-  if (!allAnswered) {
-    alert('Harap pilih salah satu kriteria penilaian untuk semua pertanyaan.');
-    return;
-  }
+  if (!allAnswered) { alert('Harap pilih salah satu kriteria penilaian untuk semua pertanyaan.'); return; }
 
   const avgScore = parseFloat((total / answers.length).toFixed(1));
   const stepName = (appData.amSteps.find(s => s.id === stepId) || {}).name || `Step ${stepId}`;
@@ -836,7 +1051,6 @@ function setupNav() {
       item.classList.add('active');
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + page).classList.add('active');
-
       if (page === 'dashboard') renderDashboard();
       if (page === 'input') {
         renderAuditorSelect();
@@ -877,7 +1091,6 @@ function setupForms() {
     renderQuestionsForStep(this.value);
   });
 
-  // Management forms...
   document.getElementById('addAuditorBtn').addEventListener('click', () => {
     const input = document.getElementById('newAuditorName');
     const name = input.value.trim();
@@ -922,7 +1135,6 @@ function setupForms() {
     showToast(`AM Step "${name}" ditambahkan`);
   });
 
-  // Option Builder
   document.getElementById('addOptionBtn').addEventListener('click', () => {
     const builder = document.getElementById('optionBuilder');
     const row = document.createElement('div');
@@ -935,35 +1147,22 @@ function setupForms() {
     builder.appendChild(row);
   });
 
-  // Add Question
   document.getElementById('addQuestionBtn').addEventListener('click', () => {
     const stepId = document.getElementById('questionStepSelect').value;
     const text = document.getElementById('newQuestionText').value.trim();
     if (!stepId) return alert('Pilih AM Step');
     if (!text) return alert('Masukkan teks pertanyaan');
-
     const rows = document.querySelectorAll('#optionBuilder .option-row');
     const options = [];
     for (let row of rows) {
       const oText = row.querySelector('.opt-text').value.trim();
       const oScore = row.querySelector('.opt-score').value.trim();
-      if (oText && oScore) {
-        options.push({ text: oText, score: parseInt(oScore, 10) });
-      }
+      if (oText && oScore) options.push({ text: oText, score: parseInt(oScore, 10) });
     }
-
     if (options.length < 2) return alert('Minimal isi 2 opsi jawaban beserta nilainya.');
-
     if (!appData.questions[stepId]) appData.questions[stepId] = [];
-    appData.questions[stepId].push({
-      id: 'q_' + Date.now(),
-      text: text,
-      options: options
-    });
-
+    appData.questions[stepId].push({ id: 'q_' + Date.now(), text: text, options: options });
     saveData();
-    
-    // Reset form
     document.getElementById('newQuestionText').value = '';
     document.getElementById('optionBuilder').innerHTML = `
       <div class="option-row">
@@ -972,18 +1171,15 @@ function setupForms() {
         <button type="button" class="rm-opt" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
       </div>
     `;
-
     renderManagementLists();
     showToast('Pertanyaan & rubrik ditambahkan');
   });
 
-  // Hapus data
   document.body.addEventListener('click', (e) => {
     const del = e.target.closest('.del');
     if (!del) return;
     const type = del.dataset.type;
     const idx = parseInt(del.dataset.idx, 10);
-
     if (type === 'auditor') {
       if (!confirm(`Hapus auditor "${appData.auditors[idx]}"?`)) return;
       appData.auditors.splice(idx, 1);
@@ -1010,52 +1206,6 @@ function setupForms() {
     renderDashboard();
     showToast('Data dihapus');
   });
-
-  // Detail Trail
-  document.getElementById('trailTableBody').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-detail]');
-    if (!btn) return;
-    const t = appData.auditTrails[parseInt(btn.dataset.detail, 10)];
-    if (!t) return;
-
-    let html = `<div style="font-family:inherit">
-      <h3 style="margin-bottom:8px;color:#0b2b4a">Detail Audit</h3>
-      <div style="font-size:13px;line-height:1.7;margin-bottom:12px">
-        <div><b>Mesin:</b> ${esc(t.machine)}</div>
-        <div><b>Step:</b> ${esc(t.stepName)}</div>
-        <div><b>Auditor:</b> ${esc(t.auditor)}</div>
-        <div><b>Operator:</b> ${esc(t.operator)}</div>
-        <div><b>Tanggal:</b> ${esc(t.date)}</div>
-        <div><b>Rata-rata:</b> ${t.avgScore}</div>
-      </div>
-      <div style="font-size:13px">`;
-      
-    t.answers.forEach(a => {
-      html += `<div style="margin-bottom:10px;padding:8px;border:1px solid #e9eef3;border-radius:8px;background:#fafcff">
-        <div style="font-weight:600;margin-bottom:4px">${esc(a.question)}</div>
-        <div style="color:#5b6f82;font-size:12px;margin-bottom:4px">Jawaban: ${esc(a.selectedOption)}</div>
-        <div style="color:#2b6f9e;font-weight:700">Skor: ${a.score}</div>`;
-      if (a.photos && a.photos.length) {
-        html += `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">`;
-        a.photos.forEach(src => {
-          html += `<img src="${src}" style="width:60px;height:60px;object-fit:cover;border-radius:6px;border:1px solid #dbe3ec;cursor:pointer" onclick="window.open('${src}','_blank')">`;
-        });
-        html += `</div>`;
-      } else {
-        html += `<div style="font-size:11px;color:#94a3b8;margin-top:4px">(tanpa foto)</div>`;
-      }
-      html += `</div>`;
-    });
-    html += `</div></div>`;
-
-    const w = window.open('', '_blank', 'width=600,height=700');
-    if (w) {
-      w.document.write(`<html><head><title>Detail Audit</title><style>body{font-family:Inter,system-ui,sans-serif;padding:20px;background:#f4f7fc;color:#1e293b}</style></head><body>${html}</body></html>`);
-      w.document.close();
-    } else {
-      alert('Pop-up diblokir.');
-    }
-  });
 }
 
 /* ============================================================
@@ -1063,18 +1213,14 @@ function setupForms() {
 ============================================================ */
 function init() {
   appData = loadData();
-
   const d = document.getElementById('auditDate');
   if (d) d.value = new Date().toISOString().split('T')[0];
-
   if (!Storage.available) {
     document.getElementById('storageWarn').classList.add('show');
     document.getElementById('storageModeLabel').textContent = 'Memori sementara';
   }
-
   setupNav();
   setupForms();
-
   renderDashboard();
   renderAuditorSelect();
   renderMachineSelect();
